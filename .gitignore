@@ -26,4 +26,4 @@ downloads/
 .DS_Store
 *.log
 /release/
-# The versioned data/benchmark files are intentionally included.
+# The versioned data-for-YD/benchmark files are intentionally included.

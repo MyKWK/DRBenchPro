@@ -28,23 +28,23 @@ endpoint. Keep the Judge model and configuration consistent when comparing syste
 
 The GitHub checkout already includes the full benchmark. You can also preview or
 download it from [HF](https://huggingface.co/datasets/zhuiluozhiji/DRBenchPro);
-follow [get the benchmark](../../../data/README.md#get-the-benchmark) to put the
-original JSONL files under `data/benchmark/` and verify them. The commands below
+follow [get the benchmark](../../../data-for-YD/README.md#get-the-benchmark) to put the
+original JSONL files under `data-for-YD/benchmark/` and verify them. The commands below
 use these local files. The Framework Image is optional for this workflow.
 
-Generate reports from `data/benchmark/queries.jsonl` using your own model, and
+Generate reports from `data-for-YD/benchmark/queries.jsonl` using your own model, and
 save them as `my-reports.jsonl` following the input format below. The commands
 use the installed default evaluation configuration:
 
 ```bash
-drbenchpro validate-reports --cases data/benchmark/cases.jsonl \
+drbenchpro validate-reports --cases data-for-YD/benchmark/cases.jsonl \
   --reports my-reports.jsonl --require-full
-drbenchpro evaluate --cases data/benchmark/cases.jsonl \
+drbenchpro evaluate --cases data-for-YD/benchmark/cases.jsonl \
   --reports my-reports.jsonl --output outputs/my-evaluation
 # Reuse completed reports with the same inputs and configuration:
-drbenchpro evaluate --cases data/benchmark/cases.jsonl \
+drbenchpro evaluate --cases data-for-YD/benchmark/cases.jsonl \
   --reports my-reports.jsonl --output outputs/my-evaluation --resume
-drbenchpro metrics --cases data/benchmark/cases.jsonl \
+drbenchpro metrics --cases data-for-YD/benchmark/cases.jsonl \
   --scores outputs/my-evaluation/scores.jsonl --output outputs/my-metrics.json
 ```
 
@@ -130,16 +130,16 @@ newlines inside the report string. Do not substitute the query for its report.
 
 ```bash
 # No credentials, Wikipedia or network required:
-drbenchpro validate-reports --cases data/benchmark/cases.jsonl --reports my-reports.jsonl
+drbenchpro validate-reports --cases data-for-YD/benchmark/cases.jsonl --reports my-reports.jsonl
 # Require every system to cover all supplied cases:
-drbenchpro validate-reports --cases data/benchmark/cases.jsonl --reports my-reports.jsonl --require-full
+drbenchpro validate-reports --cases data-for-YD/benchmark/cases.jsonl --reports my-reports.jsonl --require-full
 # Local setup checks; needs the configured JUDGE_* variables, no model calls:
-drbenchpro preflight --stage evaluate --cases data/benchmark/cases.jsonl \
+drbenchpro preflight --stage evaluate --cases data-for-YD/benchmark/cases.jsonl \
   --reports my-reports.jsonl --output outputs/my-evaluation --offline
 # Optional one-request synthetic Judge test (may incur charges):
 drbenchpro preflight --stage evaluate --output outputs/my-evaluation --probe-model
 # Score the reports, independently of the Wikipedia service:
-drbenchpro evaluate --cases data/benchmark/cases.jsonl --reports my-reports.jsonl --output outputs/my-evaluation
+drbenchpro evaluate --cases data-for-YD/benchmark/cases.jsonl --reports my-reports.jsonl --output outputs/my-evaluation
 ```
 
 Judge probes use the installed score-only-half prompt and a trivial synthetic

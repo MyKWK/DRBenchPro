@@ -20,7 +20,7 @@ is also bundled in the GitHub checkout; downloading it again is optional.
 
 ```bash
 # After setting up the Wikipedia service and exporting MODEL_*:
-drbenchpro research --queries data/benchmark/queries.jsonl   --config configs/local_research.yaml --limit 1 --system-id my-model   --output outputs/research-one
+drbenchpro research --queries data-for-YD/benchmark/queries.jsonl   --config configs/local_research.yaml --limit 1 --system-id my-model   --output outputs/research-one
 ```
 
 `configs/local_research.yaml` is a generic compatible-endpoint preset. Set
@@ -140,13 +140,13 @@ version is available from `drbenchpro.__version__`.
 ## Case selection and safe resume
 
 ```bash
-drbenchpro research --queries data/benchmark/queries.jsonl --system-id my-model \
+drbenchpro research --queries data-for-YD/benchmark/queries.jsonl --system-id my-model \
   --case-id CASE_ID_1 --case-id CASE_ID_2 --output outputs/selected
 # Repeat the SAME query selection, system and config:
-drbenchpro research --queries data/benchmark/queries.jsonl --system-id my-model \
+drbenchpro research --queries data-for-YD/benchmark/queries.jsonl --system-id my-model \
   --case-id CASE_ID_1 --case-id CASE_ID_2 --output outputs/selected --resume
 # Retry recorded failures only, leaving unattempted cases pending:
-drbenchpro research --queries data/benchmark/queries.jsonl --system-id my-model \
+drbenchpro research --queries data-for-YD/benchmark/queries.jsonl --system-id my-model \
   --case-id CASE_ID_1 --case-id CASE_ID_2 --output outputs/selected --resume --retry-failed-only
 ```
 
@@ -182,9 +182,9 @@ export is accepted and is counted separately.
 
 ```bash
 drbenchpro preflight --stage research --config configs/local_research.yaml \
-  --queries data/benchmark/queries.jsonl --output outputs/next-run --offline
+  --queries data-for-YD/benchmark/queries.jsonl --output outputs/next-run --offline
 drbenchpro preflight --stage research --config configs/local_research.yaml \
-  --queries data/benchmark/queries.jsonl --output outputs/next-run
+  --queries data-for-YD/benchmark/queries.jsonl --output outputs/next-run
 drbenchpro preflight --stage research --config configs/local_research.yaml \
   --output outputs/next-run --probe-model --probe-max-tokens 8192
 ```

@@ -86,17 +86,17 @@ dataset download is required.
 
 | File | Intended use | Fields |
 | --- | --- | --- |
-| [queries.jsonl](data/benchmark/queries.jsonl) | Input to the model producing reports | `case_id`, `query` |
-| [cases.jsonl](data/benchmark/cases.jsonl) | Reference material for the evaluator | `case_id`, `query`, `domain`, `rubrics` |
-| [registry.json](data/registry.json) | Dataset identity and file integrity | File paths and SHA-256 checksums |
+| [queries.jsonl](data-for-YD/benchmark/queries.jsonl) | Input to the model producing reports | `case_id`, `query` |
+| [cases.jsonl](data-for-YD/benchmark/cases.jsonl) | Reference material for the evaluator | `case_id`, `query`, `domain`, `rubrics` |
+| [registry.json](data-for-YD/registry.json) | Dataset identity and file integrity | File paths and SHA-256 checksums |
 
 Each rubric contains `rubric_id`, `rubric_text`, `rubric_depth`,
 `parent_rubric_id`, `source_title`, and `target_title`. Parent references preserve
-the tree used for structural scoring. See the [dataset guide](data/README.md)
+the tree used for structural scoring. See the [dataset guide](data-for-YD/README.md)
 for the complete schema, data license and attribution.
 
 For HF preview, Python loading, or a separate JSONL download, see
-[get the benchmark](data/README.md#get-the-benchmark). The HF `queries` and
+[get the benchmark](data-for-YD/README.md#get-the-benchmark). The HF `queries` and
 `cases` configurations both use the `test` split. The original JSONL files are
 identical to the bundled files and can be checked with `verify-data`.
 
@@ -173,8 +173,8 @@ All commands below run from the repository root.
 Verify the bundled data and compute metrics from the supplied synthetic scores:
 
 ```bash
-drbenchpro verify-data --registry data/registry.json
-drbenchpro validate --cases data/benchmark/cases.jsonl
+drbenchpro verify-data --registry data-for-YD/registry.json
+drbenchpro validate --cases data-for-YD/benchmark/cases.jsonl
 drbenchpro metrics --cases examples/evaluator_case.json \
   --scores examples/rubric_scores.jsonl --output outputs/example-metrics.json
 ```
@@ -191,7 +191,7 @@ requires no model credentials, network access, or Wikipedia service.
 
 ### 📝 1. Generate reports from the queries
 
-Give each query in `data/benchmark/queries.jsonl` to your model or research
+Give each query in `data-for-YD/benchmark/queries.jsonl` to your model or research
 system. Save the complete reports to `my-reports.jsonl`, using the exact
 `case_id` from each query and a `system_id` identifying your system:
 
@@ -226,11 +226,11 @@ the paper. Model calls may incur provider charges.
 ### ✅ 3. Validate and evaluate
 
 ```bash
-drbenchpro validate-reports --cases data/benchmark/cases.jsonl \
+drbenchpro validate-reports --cases data-for-YD/benchmark/cases.jsonl \
   --reports my-reports.jsonl --require-full
-drbenchpro preflight --stage evaluate --cases data/benchmark/cases.jsonl \
+drbenchpro preflight --stage evaluate --cases data-for-YD/benchmark/cases.jsonl \
   --reports my-reports.jsonl --output outputs/my-evaluation --offline
-drbenchpro evaluate --cases data/benchmark/cases.jsonl \
+drbenchpro evaluate --cases data-for-YD/benchmark/cases.jsonl \
   --reports my-reports.jsonl --output outputs/my-evaluation
 ```
 
@@ -251,7 +251,7 @@ The optional `score_reason_half` Python API adds reasons; see the
 ### 📐 4. Compute metrics and export results
 
 ```bash
-drbenchpro metrics --cases data/benchmark/cases.jsonl \
+drbenchpro metrics --cases data-for-YD/benchmark/cases.jsonl \
   --scores outputs/my-evaluation/scores.jsonl \
   --output outputs/my-evaluation/metrics.json \
   --csv outputs/my-evaluation/systems.csv \
@@ -278,7 +278,7 @@ table above displays percentages. See the [metric definitions](src/drbenchpro/me
 Repeat the evaluation command with the same inputs and settings plus `--resume`:
 
 ```bash
-drbenchpro evaluate --cases data/benchmark/cases.jsonl \
+drbenchpro evaluate --cases data-for-YD/benchmark/cases.jsonl \
   --reports my-reports.jsonl --output outputs/my-evaluation --resume
 ```
 
@@ -335,7 +335,7 @@ set `MODEL_API_KEY`, `MODEL_BASE_URL`, and `MODEL_NAME`, and check `wiki.base_ur
 in `configs/local_research.yaml`. Generate one report:
 
 ```bash
-drbenchpro research --queries data/benchmark/queries.jsonl \
+drbenchpro research --queries data-for-YD/benchmark/queries.jsonl \
   --config configs/local_research.yaml --limit 1 --system-id my-model \
   --output outputs/research-one
 ```
@@ -372,7 +372,7 @@ the frozen benchmark. See the [construction guide](src/drbenchpro/construction/R
 
 | Location | Contents |
 | --- | --- |
-| [data/](data/README.md) | Frozen benchmark, schemas, checksums, and attribution |
+| [data-for-YD/](data-for-YD/README.md) | Frozen benchmark, schemas, checksums, and attribution |
 | [examples/](examples/README.md) | Query/report/score formats and a synthetic example |
 | [assets/readme/](assets/readme/) | Project figures used on this page |
 | [construction/](src/drbenchpro/construction/README.md) | Knowledge-tree, query, and rubric construction |
@@ -429,7 +429,7 @@ licensed data or adaptations requires the applicable attribution and ShareAlike
 conditions. Merely evaluating a model does not require publishing its code.
 
 See [DATA_LICENSE](DATA_LICENSE) and the
-[data licensing notes](data/README.md#licensing-and-attribution) for source
+[data licensing notes](data-for-YD/README.md#licensing-and-attribution) for source
 attribution. The Wikipedia index and other third-party components retain their
 applicable terms and included notices; see the [Docker guide](docker/README.md)
 and [website dependency licenses](website/README.md#design-and-third-party-assets).

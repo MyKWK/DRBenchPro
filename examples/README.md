@@ -9,7 +9,7 @@ in `evaluator_case.json` only; do not use it with the full benchmark case file.
 {"case_id":"example-001","system_id":"my-research-system","report":"The fictional archive stores research notes organized by topic.\n\nThe topics have an index."}
 ```
 
-- `case_id`: exact evaluator case ID; benchmark IDs come from `data/benchmark/queries.jsonl`.
+- `case_id`: exact evaluator case ID; benchmark IDs come from `data-for-YD/benchmark/queries.jsonl`.
 - `system_id`: your system name; each system/case pair must occur once. Use distinct
   names for different backbones or experimental configurations. If omitted, it is `default`.
 - `report`: the complete visible report as a nonempty string. A Python JSON writer
@@ -39,7 +39,7 @@ with open("my-reports.jsonl", "w", encoding="utf-8") as stream:
 ```
 
 Substitute your actual case ID and generated report. Use the frozen evaluator
-`data/benchmark/cases.jsonl` for validation/Judge. Judge may evaluate a subset;
+`data-for-YD/benchmark/cases.jsonl` for validation/Judge. Judge may evaluate a subset;
 full benchmark metrics require all cases per system. Missing reports or exhausted
 Judge calls are not equivalent to zero scores and must not be silently omitted
 from a result presented as complete.

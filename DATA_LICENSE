@@ -4,9 +4,9 @@ Copyright (c) 2026 REAL Lab, for project-owned contributions.
 
 Scope
 -----
-This notice applies to data/benchmark/cases.jsonl,
-data/benchmark/queries.jsonl and the accompanying source-link compilation
-data/WIKIPEDIA_SOURCES.txt, including their identical copies distributed on
+This notice applies to data-for-YD/benchmark/cases.jsonl,
+data-for-YD/benchmark/queries.jsonl and the accompanying source-link compilation
+data-for-YD/WIKIPEDIA_SOURCES.txt, including their identical copies distributed on
 Hugging Face or in a DRBenchPro Framework Image. It also applies to the
 benchmark content represented by these files after format conversion.
 
@@ -50,7 +50,7 @@ organized into parent-child structures and normalized benchmark records.
 Each rubric's source_title and target_title identify English Wikipedia articles
 at https://en.wikipedia.org/wiki/<article-title>, replacing spaces with
 underscores and URL-encoding the title. Article histories identify contributors.
-The source links are listed in data/WIKIPEDIA_SOURCES.txt.
+The source links are listed in data-for-YD/WIKIPEDIA_SOURCES.txt.
 Applicable upstream terms are described in section 7 of the Wikimedia Terms
 of Use: https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use#7._Licensing_of_Content
 

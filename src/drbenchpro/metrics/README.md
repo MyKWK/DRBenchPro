@@ -51,7 +51,7 @@ from an allegedly complete benchmark.
 ## Result display and CSV
 
 ```bash
-drbenchpro metrics --cases data/benchmark/cases.jsonl --scores outputs/eval/scores.jsonl \
+drbenchpro metrics --cases data-for-YD/benchmark/cases.jsonl --scores outputs/eval/scores.jsonl \
   --output outputs/eval/metrics.json --csv outputs/eval/systems.csv --case-csv outputs/eval/cases.csv
 ```
 

@@ -11,7 +11,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 COPY pyproject.toml README.md LICENSE DATA_LICENSE MANIFEST.in ./
 COPY licenses ./licenses
-COPY data/WIKIPEDIA_SOURCES.txt ./data/WIKIPEDIA_SOURCES.txt
+COPY data-for-YD/WIKIPEDIA_SOURCES.txt ./data-for-YD/WIKIPEDIA_SOURCES.txt
 COPY src ./src
 RUN python -m pip install --no-cache-dir --no-compile ".[construction,local-research]" \
     && rm -rf /app/build /app/src/drbenchpro.egg-info \
@@ -19,7 +19,7 @@ RUN python -m pip install --no-cache-dir --no-compile ".[construction,local-rese
 RUN useradd --create-home --uid 10001 --shell /usr/sbin/nologin drbenchpro \
     && mkdir -p /outputs /config /opt/drbenchpro/wiki /opt/drbenchpro/licenses \
     && chown drbenchpro:drbenchpro /outputs /config
-COPY data/ /opt/drbenchpro/data/
+COPY data-for-YD/ /opt/drbenchpro/data/
 COPY docker/README.md docker/*.env.example /app/docker/
 RUN drbenchpro verify-data --registry /opt/drbenchpro/data/registry.json \
     && drbenchpro validate --cases /opt/drbenchpro/data/benchmark/cases.jsonl

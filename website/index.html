@@ -441,7 +441,7 @@
 cd DRBenchPro
 python3 -m venv .venv &amp;&amp; source .venv/bin/activate
 python -m pip install -e .
-drbenchpro verify-data --registry data/registry.json
+drbenchpro verify-data --registry data-for-YD/registry.json
 drbenchpro metrics --cases examples/evaluator_case.json \
   --scores examples/rubric_scores.jsonl --output outputs/example-metrics.json</code></pre></div>
           <p class="dp-qs-note">The synthetic example returns Breadth 0.84, Depth 0.4375 and Overall 0.6062. It needs no credentials or network.</p>
@@ -457,11 +457,11 @@ source .env</code></pre></div>
         </li>
         <li class="dp-qs-step">
           <p class="dp-qs-title"><span>3</span>Evaluate and compute the metrics</p>
-          <div class="dp-code"><button type="button" class="dp-copy" aria-label="Copy evaluation commands">Copy</button><pre><code>drbenchpro validate-reports --cases data/benchmark/cases.jsonl \
+          <div class="dp-code"><button type="button" class="dp-copy" aria-label="Copy evaluation commands">Copy</button><pre><code>drbenchpro validate-reports --cases data-for-YD/benchmark/cases.jsonl \
   --reports my-reports.jsonl --require-full
-drbenchpro evaluate --cases data/benchmark/cases.jsonl \
+drbenchpro evaluate --cases data-for-YD/benchmark/cases.jsonl \
   --reports my-reports.jsonl --output outputs/my-evaluation
-drbenchpro metrics --cases data/benchmark/cases.jsonl \
+drbenchpro metrics --cases data-for-YD/benchmark/cases.jsonl \
   --scores outputs/my-evaluation/scores.jsonl \
   --output outputs/my-evaluation/metrics.json</code></pre></div>
           <p class="dp-qs-note">Only score 1 (Satisfied) counts as covered. Metrics are reported on a 0–1 scale.</p>

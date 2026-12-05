@@ -3,7 +3,7 @@ recursive-include licenses *.txt
 include Dockerfile Dockerfile.bundled .dockerignore compose.yaml
 recursive-include docker *.md *.sh *.env.example
 recursive-include src/drbenchpro *.py *.md *.yaml
-recursive-include data *.md *.json *.jsonl *.txt
+recursive-include data-for-YD *.md *.json *.jsonl *.txt
 recursive-include examples *.json *.jsonl *.md
 recursive-include assets/readme *.webp
 prune release
