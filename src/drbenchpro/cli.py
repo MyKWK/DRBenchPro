@@ -21,11 +21,13 @@ def main(argv=None):
     p = sub.add_parser("metrics", help="Compute paper B/D/Overall without a model")
     p.add_argument("--cases", required=True);p.add_argument("--scores", required=True);p.add_argument("--output", required=True)
     p.add_argument("--allow-subset", action="store_true")
+    p.add_argument("--config", type=Path, help="TOML application configuration for metric weights")
     p.add_argument("--csv", help="Export per-system metrics CSV")
     p.add_argument("--case-csv", help="Export per-case metrics CSV")
     p = sub.add_parser("evaluate", help="Judge reports using a configured model")
     p.add_argument("--cases", required=True);p.add_argument("--reports", required=True);p.add_argument("--output", required=True)
-    p.add_argument("--config");p.add_argument("--resume", action="store_true")
+    p.add_argument("--config", help="TOML application configuration or legacy evaluation YAML")
+    p.add_argument("--resume", action="store_true")
     p.add_argument("--input-usd-per-million", type=float);p.add_argument("--output-usd-per-million", type=float)
     p = sub.add_parser("research", help="Run Local Research Framework on query-only input")
     p.add_argument("--queries", required=True);p.add_argument("--output", required=True, type=Path)
@@ -66,11 +68,17 @@ def main(argv=None):
                 raise ValueError("Incomplete report coverage")
             print(json.dumps(result))
         elif args.command == "metrics":
+            from drbenchpro.llm.config import judge_application_path, load_judge_application
             from drbenchpro.metrics.aggregate import aggregate
+            config_path = judge_application_path(args.config)
             destinations = [Path(p).resolve() for p in (args.output, args.csv, args.case_csv) if p]
-            if len(set(destinations)) != len(destinations) or set(destinations) & {Path(args.cases).resolve(), Path(args.scores).resolve()}:
-                raise ValueError("Metric outputs must be distinct and must not overwrite inputs")
-            result = aggregate(load_cases(args.cases), read_jsonl(args.scores), args.allow_subset)
+            inputs = {Path(args.cases).resolve(), Path(args.scores).resolve()}
+            if config_path is not None:
+                inputs.add(config_path.resolve())
+            if len(set(destinations)) != len(destinations) or set(destinations) & inputs:
+                raise ValueError("Metric outputs must be distinct and must not overwrite inputs or the configuration")
+            parameters = load_judge_application(config_path).get("metrics", {})
+            result = aggregate(load_cases(args.cases), read_jsonl(args.scores), args.allow_subset, parameters=parameters)
             write_json(args.output, result)
             from drbenchpro.metrics.export import display
             display(result, args.csv, args.case_csv)

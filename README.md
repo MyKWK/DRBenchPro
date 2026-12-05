@@ -21,3 +21,7 @@
 给被测系统提供题面和项目原文。评审使用评测文件核对报告覆盖了哪些要点，并通过证据文件回查出处。五棵树的分层情况和评审口径见 [评测数据说明](data-for-YD/aisearch-benchmark/README.md)。
 
 本仓库基于 DRBench Pro，复用其评测文件格式和评分工具。原版基准及其说明见 [DRBench Pro 数据说明](data-for-YD/README.md) 和 [上游项目](https://github.com/ZJU-REAL/DRBenchPro)。
+
+## 评测配置
+
+从仓库根目录启动时，[judge-hash.application.toml](judge-hash.application.toml) 同时管理裁判模型、请求设置和广度／深度权重。API 密钥和接口地址通过环境变量提供。评测命令可用 `--config` 选择另一份 TOML，分别保存不同实验的参数。 [评测运行说明](src/drbenchpro/evaluation/README.md) · [权重与评分说明](src/drbenchpro/metrics/README.md)

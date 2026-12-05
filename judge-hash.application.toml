@@ -1,0 +1,45 @@
+# AISearch 评测配置。仓库根目录运行 evaluate、metrics 或 preflight --stage evaluate 时自动读取此文件。
+# 可以用 --config 指定另一个 TOML 文件，保留不同实验的设置。
+
+[judge]
+# 一次请求发送的评测要点数。0 表示按整题发送全部要点。
+chunk_size = 0
+
+# 一批判分失败后，按从大到小的顺序缩小批次。空数组表示不再拆批。
+retry_chunk_sizes = [160, 110, 80, 40, 20, 10, 5, 2, 1]
+
+[judge.llm]
+# 供裁判模型接口使用的环境变量名。把 API Key 和兼容接口地址保存在环境变量中。
+api_key_env = "JUDGE_API_KEY"
+base_url_env = "JUDGE_BASE_URL"
+
+# 填写服务商提供的模型标识可固定裁判模型。留空则读取下方指定的环境变量。
+model = ""
+model_env = "JUDGE_MODEL"
+
+# true 表示请求中省略 temperature，由服务商按模型默认行为处理。
+omit_temperature = true
+# 仅在 omit_temperature 为 false 时发送此值。
+temperature = 0.2
+
+# 单次请求的超时秒数。
+timeout = 1200
+# 每个批次允许的请求总次数，含首次请求。
+max_retries = 10
+# 重试退避的基础时间，单位为秒。
+backoff_seconds = 2.0
+# true 表示裁判客户端不读取系统 HTTP 代理环境变量。
+disable_env_proxy = true
+# 仅对支持相关提示的服务商开启，让多批判分共享长报告的缓存。
+openrouter_cache_control = false
+
+[metrics]
+# 权重均取 0 到 1 之间，不包含端点。这里保留 DRBench Pro 论文默认值。
+# 广度递归中当前关系的权重。其余 1-beta 分给子树平均覆盖。
+beta = 0.60
+# 深度递归中当前关系直接贡献的权重。
+alpha = 0.25
+# 当前关系未覆盖时，后续子树深度保留的比例。
+eta = 0.75
+# 深度按分支得分排序后，相邻名次权重的比率。越小越集中于得分最高的分支。
+rho = 0.50

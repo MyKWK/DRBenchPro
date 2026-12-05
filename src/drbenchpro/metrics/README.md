@@ -25,7 +25,12 @@ The original score rows are not modified.
 ## Recursive metric
 
 All outputs lie in `[0,1]`. Multiply by 100 only for percentage display. The
-fixed parameters are `beta=0.60`, `alpha=0.25`, `eta=0.75`, and `rho=0.50`.
+paper defaults are `beta=0.60`, `alpha=0.25`, `eta=0.75`, and `rho=0.50`.
+From the repository root, `metrics` reads the `[metrics]` weights in
+[judge-hash.application.toml](../../../judge-hash.application.toml).
+Pass `--config path/to/experiment.toml` to compare alternatives using the same
+`scores.jsonl` and distinct output files. Omitted weights use the paper defaults.
+Metric aggregation works offline and does not require Judge credentials.
 
 - Every actual leaf, including a shallower leaf, is initialized as
   `B(v) = D(v) = x(v)`.

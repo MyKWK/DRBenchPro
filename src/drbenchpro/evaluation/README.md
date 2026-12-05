@@ -48,9 +48,17 @@ drbenchpro metrics --cases data-for-YD/benchmark/cases.jsonl \
   --scores outputs/my-evaluation/scores.jsonl --output outputs/my-metrics.json
 ```
 
-For editable configuration, run `drbenchpro init-config --output configs` and
-pass `--config configs/evaluation.yaml` to `evaluate`. Keep `output_format` set
-to `score_only_half` for the CLI.
+When run from the repository root, `evaluate` and `preflight --stage evaluate`
+automatically read [judge-hash.application.toml](../../../judge-hash.application.toml).
+Use `--config path/to/experiment.toml` to select another experiment. Set
+`[judge.llm].model` to fix the Judge model, or leave it blank to use `JUDGE_MODEL`.
+Keep endpoint URLs and API keys in environment variables. The CLI uses the
+bundled `score_only_half` prompt for formal scoring.
+
+The `[metrics]` table affects offline aggregation. Weight changes do not change
+the Judge checkpoint identity or require new model calls. Existing evaluation
+YAML files still work with `--config`. When no application file is present,
+the installed evaluator configuration is used.
 
 ## Configuration, outputs and recovery
 

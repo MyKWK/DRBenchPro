@@ -2,10 +2,10 @@
 
 from drbenchpro.data.validation import validate_case, validate_scores
 
-from .coverage import case_metrics
+from .coverage import ALPHA, BETA, ETA, RHO, case_metrics
 
 
-def score_case(case, rows):
+def score_case(case, rows, *, beta=BETA, alpha=ALPHA, eta=ETA, rho=RHO):
     validate_case(case)
     scores_by_rubric_id = validate_scores(case, rows)
     rubrics = case["rubrics"]
@@ -19,7 +19,9 @@ def score_case(case, rows):
         for rubric in rubrics
         if rubric["parent_rubric_id"] is None
     ]
-    breadth, depth, overall = case_metrics(roots, children, scores_by_rubric_id)
+    breadth, depth, overall = case_metrics(
+        roots, children, scores_by_rubric_id, beta=beta, alpha=alpha, eta=eta, rho=rho
+    )
     return {
         "case_id": case["case_id"],
         "breadth": breadth,

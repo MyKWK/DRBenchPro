@@ -21,6 +21,17 @@ RHO = 0.50
 NodeId = TypeVar("NodeId", bound=Hashable)
 
 
+def resolve_parameters(overrides=None):
+    parameters = {"beta": BETA, "alpha": ALPHA, "eta": ETA, "rho": RHO}
+    for name, value in (overrides or {}).items():
+        if name not in parameters:
+            raise ValueError(f"Unknown [metrics] option: {name}")
+        if type(value) not in (int, float) or not 0 < value < 1:
+            raise ValueError(f"[metrics].{name} must be a number strictly between 0 and 1")
+        parameters[name] = value
+    return parameters
+
+
 def _check_unit_interval(name: str, value: float) -> None:
     if not 0.0 <= value <= 1.0:
         raise ValueError(f"{name} must lie in [0, 1], got {value}")

@@ -6,7 +6,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY pyproject.toml README.md LICENSE DATA_LICENSE MANIFEST.in ./
+COPY pyproject.toml README.md LICENSE DATA_LICENSE MANIFEST.in judge-hash.application.toml ./
 COPY licenses ./licenses
 COPY data-for-YD/WIKIPEDIA_SOURCES.txt ./data-for-YD/WIKIPEDIA_SOURCES.txt
 COPY src ./src

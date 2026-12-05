@@ -1,4 +1,4 @@
-include README.md LICENSE DATA_LICENSE .env.example .gitignore
+include README.md LICENSE DATA_LICENSE .env.example judge-hash.application.toml .gitignore
 recursive-include licenses *.txt
 include Dockerfile Dockerfile.bundled .dockerignore compose.yaml
 recursive-include docker *.md *.sh *.env.example
