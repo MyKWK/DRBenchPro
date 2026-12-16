@@ -1,0 +1,45 @@
+{
+  "n": 100,
+  "positive_pairs": 440,
+  "positives_per_query": {
+    "3": 7,
+    "4": 53,
+    "5": 33,
+    "6": 7
+  },
+  "macro": {
+    "5": {
+      "Precision": 0.12200000000000001,
+      "Recall": 0.1445,
+      "F1": 0.13134343434343435,
+      "hits": 61,
+      "zero": 62,
+      "partial": 38,
+      "full": 0
+    },
+    "10": {
+      "Precision": 0.097,
+      "Recall": 0.22883333333333333,
+      "F1": 0.13549816849816848,
+      "hits": 97,
+      "zero": 47,
+      "partial": 53,
+      "full": 0
+    },
+    "30": {
+      "Precision": 0.06266666666666666,
+      "Recall": 0.4375,
+      "F1": 0.10930184194890077,
+      "hits": 188,
+      "zero": 22,
+      "partial": 69,
+      "full": 9
+    }
+  },
+  "checks": {
+    "evidence_matches": 600,
+    "l2_topk_checks": 300,
+    "mismatches": 0
+  },
+  "qrels_sha256": "b0b0ded274a2614563d3f8b8bd3c377cd981238b501e553e12eca71b8a8ed094"
+}

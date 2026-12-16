@@ -1,0 +1,16 @@
+{
+  "questions": 100,
+  "rubrics": 1000,
+  "evidence_links": 600,
+  "source_locations": 341,
+  "documents": 179,
+  "docs_per_query": {
+    "3": 7,
+    "4": 53,
+    "5": 33,
+    "6": 7
+  },
+  "question_chunk_pairs": 440,
+  "sag_exact_links": 57,
+  "spot_checked": 20
+}

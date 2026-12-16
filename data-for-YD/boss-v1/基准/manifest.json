@@ -1,0 +1,33 @@
+{
+  "model": "BAAI/bge-small-zh-v1.5",
+  "revision": "7999e1d3359715c523056ef9478215996d62a620",
+  "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+  "query": "entire query as supplied",
+  "max_tokens_observed": 99,
+  "pool": "CLS normalized weighted by window length, normalize again",
+  "dimension": 512,
+  "similarity": "cosine",
+  "k": [
+    5,
+    10,
+    30
+  ],
+  "device": "mps",
+  "torch": "2.10.0",
+  "numpy": "2.4.3",
+  "transformers": "4.57.6",
+  "corpus_docs": 591,
+  "corpus_chunks": 1966,
+  "queries": 100,
+  "sha256": {
+    "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+    "vectors.npy": "8d56494b2a6f95f3c7a6c5f54ca63fc024e0e4c27fbcf497ac313c34c8e1c155",
+    "encode.py": "a7c43f9cbf1c261df16e6f9d72a91eb0052e3d37cde424a980a020516467439d",
+    "local-v1.sqlite": "510325c3743c63c69ed221522aa1bd8a110ec7b86b7338a17a3c2a3f7a3c5538",
+    "documents.map.jsonl": "bc338e099f590d609b7c27836cd657a6b5c29f364f99148ef3fe17c6da1869c6",
+    "queries.jsonl": "f3809eb224e1ebad6ea2198a12d40a8a9bc68ae88e5f2545172c958776e7a9a5",
+    "query_vectors.npy": "adc9ced3cb09d744025872a67bff867054f5421638d01d41a79bcffca2e04e68",
+    "retrieval.jsonl": "25987b1d631a40d19efca033f1dc7dcc050c9b9602cafe9d9840458b3ab654e2",
+    "retrieve.py": "9794f8cb40b385b816b3e5953657e5d917752f1ff2c4b022477da73cf89d9dc8"
+  }
+}
